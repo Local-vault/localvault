@@ -425,9 +425,9 @@
   <div class="space-y-1.5">
     <div class="flex items-center justify-between text-xs text-slate-300">
       <label for="ocr-confidence-slider">Minimum Word Confidence Filter</label>
-      <span id="ocr-confidence-val" class="font-mono text-emerald-400">60%</span>
+      <span id="ocr-confidence-val" class="font-mono text-emerald-400">40%</span>
     </div>
-    <input id="ocr-confidence-slider" type="range" min="0" max="90" step="5" value="60"
+    <input id="ocr-confidence-slider" type="range" min="0" max="90" step="5" value="40"
       class="w-full accent-emerald-500 cursor-pointer" />
     <p class="text-[11px] text-slate-400">
       Higher values remove random symbols (e.g., <code>\ / — =</code>). Lower it to ~40% for stylized fonts.
@@ -1087,7 +1087,7 @@ async function preprocessOcrUrl(url, enableContrast) {
       if (enableContrast) {
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const data = imageData.data;
-        const contrast = 1.65;
+        const contrast = 1.25;
         const intercept = 128 * (1 - contrast);
 
         for (let i = 0; i < data.length; i += 4) {
