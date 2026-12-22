@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://local-vault.github.io/localvault/sitemap.xml
